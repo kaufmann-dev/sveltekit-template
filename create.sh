@@ -78,7 +78,9 @@ main() {
 	cd "$target"
 
 	log "Creating your SvelteKit app"
-	run "${DLX[@]}" sv@latest create --template minimal --types ts --add tailwindcss="plugins:none" \
+	# sv formats the project, which makes pnpm write a lockfile, and then adds a Node runtime to
+	# package.json before installing. pnpm freezes the lockfile in CI and would reject that change.
+	run env pnpm_config_frozen_lockfile=false "${DLX[@]}" sv@latest create --template minimal --types ts --add tailwindcss="plugins:none" \
 		drizzle="database:postgresql+client:postgres.js+docker:no" \
 		better-auth="demo:none" \
 		experimental="features:async,remoteFunctions" \

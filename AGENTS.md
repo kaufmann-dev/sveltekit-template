@@ -27,5 +27,6 @@ SVELTEKIT_TEMPLATE_DIR="$PWD" bash create.sh ../my-app
 ## Template Packaging
 
 - `create.sh` runs `exec </dev/null` and `pnpm --config.minimumReleaseAge=0 dlx` for `sv@latest` and `shadcn-svelte@latest`. Pass explicit CLI flags for any new interactive prompts so setup never hangs or exits with a partial install.
+- `create.sh` sets `pnpm_config_frozen_lockfile=false` for `sv create` only. `sv` changes `package.json` after pnpm has written the lockfile, and pnpm's frozen-lockfile default in CI would fail the install.
 - `create.sh` overwrites the generated app's `README.md` and `AGENTS.md` from `template/` and deletes `create.sh`, `template/`, `scripts/verify-scaffold.sh`, and `.github/workflows/scaffold.yml`. Put generated-app documentation in `template/README.md` and `template/AGENTS.md`, and template-repository documentation in the repo root.
 - `create.sh` patches `eslint.config.js` in generated apps to disable type-checked rules on `src/lib/components/ui/**`, disable `svelte/no-navigation-without-resolve` on `button.svelte`, and ignore `_payload` in `chart-tooltip.svelte`.
